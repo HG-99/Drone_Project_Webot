@@ -1,0 +1,881 @@
+{
+  "nodes": {
+    "N:0.00,-10.00": {
+      "key": "N:0.00,-10.00",
+      "x": 0.0,
+      "y": -10.0,
+      "visits": 4,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:0.00,-6.00": {
+      "key": "N:0.00,-6.00",
+      "x": 0.0,
+      "y": -6.0,
+      "visits": 2,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:0.00,-2.00": {
+      "key": "N:0.00,-2.00",
+      "x": 0.0,
+      "y": -2.0,
+      "visits": 4,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-4.00,-2.00": {
+      "key": "N:-4.00,-2.00",
+      "x": -4.0,
+      "y": -2.0,
+      "visits": 3,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-4.00,2.00": {
+      "key": "N:-4.00,2.00",
+      "x": -4.0,
+      "y": 2.0,
+      "visits": 2,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-4.00,6.00": {
+      "key": "N:-4.00,6.00",
+      "x": -4.0,
+      "y": 6.0,
+      "visits": 2,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-8.00,6.00": {
+      "key": "N:-8.00,6.00",
+      "x": -8.0,
+      "y": 6.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-12.00,6.00": {
+      "key": "N:-12.00,6.00",
+      "x": -12.0,
+      "y": 6.0,
+      "visits": 2,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-12.00,2.00": {
+      "key": "N:-12.00,2.00",
+      "x": -12.0,
+      "y": 2.0,
+      "visits": 2,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-12.00,-2.00": {
+      "key": "N:-12.00,-2.00",
+      "x": -12.0,
+      "y": -2.0,
+      "visits": 3,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-16.00,-2.00": {
+      "key": "N:-16.00,-2.00",
+      "x": -16.0,
+      "y": -2.0,
+      "visits": 3,
+      "node_types": [
+        "T_MISSING_FRONT",
+        "T_MISSING_RIGHT"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "S"
+      ]
+    },
+    "N:-16.00,-6.00": {
+      "key": "N:-16.00,-6.00",
+      "x": -16.0,
+      "y": -6.0,
+      "visits": 1,
+      "node_types": [
+        "T_MISSING_RIGHT"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "S"
+      ]
+    },
+    "N:-16.00,-10.00": {
+      "key": "N:-16.00,-10.00",
+      "x": -16.0,
+      "y": -10.0,
+      "visits": 2,
+      "node_types": [
+        "CORNER_BACK_LEFT",
+        "CORNER_FRONT_LEFT"
+      ],
+      "observed_dirs": [
+        "E",
+        "N"
+      ]
+    },
+    "N:-12.00,-10.00": {
+      "key": "N:-12.00,-10.00",
+      "x": -12.0,
+      "y": -10.0,
+      "visits": 1,
+      "node_types": [
+        "T_MISSING_RIGHT"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W"
+      ]
+    },
+    "N:-8.00,-10.00": {
+      "key": "N:-8.00,-10.00",
+      "x": -8.0,
+      "y": -10.0,
+      "visits": 2,
+      "node_types": [
+        "T_MISSING_RIGHT",
+        "T_MISSING_BACK"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W"
+      ]
+    },
+    "N:-4.00,-10.00": {
+      "key": "N:-4.00,-10.00",
+      "x": -4.0,
+      "y": -10.0,
+      "visits": 1,
+      "node_types": [
+        "T_MISSING_RIGHT"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W"
+      ]
+    },
+    "N:4.00,-10.00": {
+      "key": "N:4.00,-10.00",
+      "x": 4.0,
+      "y": -10.0,
+      "visits": 1,
+      "node_types": [
+        "T_MISSING_RIGHT"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W"
+      ]
+    },
+    "N:8.00,-10.00": {
+      "key": "N:8.00,-10.00",
+      "x": 8.0,
+      "y": -10.0,
+      "visits": 2,
+      "node_types": [
+        "CORNER_BACK_LEFT",
+        "T_MISSING_RIGHT"
+      ],
+      "observed_dirs": [
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:8.00,-6.00": {
+      "key": "N:8.00,-6.00",
+      "x": 8.0,
+      "y": -6.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:8.00,-2.00": {
+      "key": "N:8.00,-2.00",
+      "x": 8.0,
+      "y": -2.0,
+      "visits": 3,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:8.00,2.00": {
+      "key": "N:8.00,2.00",
+      "x": 8.0,
+      "y": 2.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:8.00,6.00": {
+      "key": "N:8.00,6.00",
+      "x": 8.0,
+      "y": 6.0,
+      "visits": 2,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:12.00,6.00": {
+      "key": "N:12.00,6.00",
+      "x": 12.0,
+      "y": 6.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:16.00,6.00": {
+      "key": "N:16.00,6.00",
+      "x": 16.0,
+      "y": 6.0,
+      "visits": 2,
+      "node_types": [
+        "T_MISSING_FRONT",
+        "T_MISSING_LEFT"
+      ],
+      "observed_dirs": [
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:16.00,2.00": {
+      "key": "N:16.00,2.00",
+      "x": 16.0,
+      "y": 2.0,
+      "visits": 1,
+      "node_types": [
+        "T_MISSING_LEFT"
+      ],
+      "observed_dirs": [
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:16.00,-2.00": {
+      "key": "N:16.00,-2.00",
+      "x": 16.0,
+      "y": -2.0,
+      "visits": 1,
+      "node_types": [
+        "T_MISSING_LEFT"
+      ],
+      "observed_dirs": [
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:12.00,-2.00": {
+      "key": "N:12.00,-2.00",
+      "x": 12.0,
+      "y": -2.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:4.00,-2.00": {
+      "key": "N:4.00,-2.00",
+      "x": 4.0,
+      "y": -2.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:0.00,2.00": {
+      "key": "N:0.00,2.00",
+      "x": 0.0,
+      "y": 2.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-8.00,2.00": {
+      "key": "N:-8.00,2.00",
+      "x": -8.0,
+      "y": 2.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    },
+    "N:-16.00,2.00": {
+      "key": "N:-16.00,2.00",
+      "x": -16.0,
+      "y": 2.0,
+      "visits": 1,
+      "node_types": [
+        "T_MISSING_FRONT"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "S"
+      ]
+    },
+    "N:-8.00,-2.00": {
+      "key": "N:-8.00,-2.00",
+      "x": -8.0,
+      "y": -2.0,
+      "visits": 1,
+      "node_types": [
+        "CROSS"
+      ],
+      "observed_dirs": [
+        "E",
+        "N",
+        "W",
+        "S"
+      ]
+    }
+  },
+  "edges": {
+    "N:0.00,-10.00<->N:0.00,-6.00": {
+      "key": "N:0.00,-10.00<->N:0.00,-6.00",
+      "a": "N:0.00,-10.00",
+      "b": "N:0.00,-6.00",
+      "visits": 2,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:0.00,-2.00<->N:0.00,-6.00": {
+      "key": "N:0.00,-2.00<->N:0.00,-6.00",
+      "a": "N:0.00,-6.00",
+      "b": "N:0.00,-2.00",
+      "visits": 3,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,-2.00<->N:0.00,-2.00": {
+      "key": "N:-4.00,-2.00<->N:0.00,-2.00",
+      "a": "N:0.00,-2.00",
+      "b": "N:-4.00,-2.00",
+      "visits": 3,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,-2.00<->N:-4.00,2.00": {
+      "key": "N:-4.00,-2.00<->N:-4.00,2.00",
+      "a": "N:-4.00,-2.00",
+      "b": "N:-4.00,2.00",
+      "visits": 1,
+      "last_direction": "N",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,2.00<->N:-4.00,6.00": {
+      "key": "N:-4.00,2.00<->N:-4.00,6.00",
+      "a": "N:-4.00,2.00",
+      "b": "N:-4.00,6.00",
+      "visits": 2,
+      "last_direction": "N",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,6.00<->N:-8.00,6.00": {
+      "key": "N:-4.00,6.00<->N:-8.00,6.00",
+      "a": "N:-4.00,6.00",
+      "b": "N:-8.00,6.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,6.00<->N:-8.00,6.00": {
+      "key": "N:-12.00,6.00<->N:-8.00,6.00",
+      "a": "N:-8.00,6.00",
+      "b": "N:-12.00,6.00",
+      "visits": 2,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,2.00<->N:-12.00,6.00": {
+      "key": "N:-12.00,2.00<->N:-12.00,6.00",
+      "a": "N:-12.00,6.00",
+      "b": "N:-12.00,2.00",
+      "visits": 1,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,-2.00<->N:-12.00,2.00": {
+      "key": "N:-12.00,-2.00<->N:-12.00,2.00",
+      "a": "N:-12.00,2.00",
+      "b": "N:-12.00,-2.00",
+      "visits": 2,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,-2.00<->N:-16.00,-2.00": {
+      "key": "N:-12.00,-2.00<->N:-16.00,-2.00",
+      "a": "N:-12.00,-2.00",
+      "b": "N:-16.00,-2.00",
+      "visits": 3,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-16.00,-2.00<->N:-16.00,-6.00": {
+      "key": "N:-16.00,-2.00<->N:-16.00,-6.00",
+      "a": "N:-16.00,-2.00",
+      "b": "N:-16.00,-6.00",
+      "visits": 1,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-16.00,-10.00<->N:-16.00,-6.00": {
+      "key": "N:-16.00,-10.00<->N:-16.00,-6.00",
+      "a": "N:-16.00,-6.00",
+      "b": "N:-16.00,-10.00",
+      "visits": 2,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,-10.00<->N:-16.00,-10.00": {
+      "key": "N:-12.00,-10.00<->N:-16.00,-10.00",
+      "a": "N:-16.00,-10.00",
+      "b": "N:-12.00,-10.00",
+      "visits": 1,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,-10.00<->N:-8.00,-10.00": {
+      "key": "N:-12.00,-10.00<->N:-8.00,-10.00",
+      "a": "N:-12.00,-10.00",
+      "b": "N:-8.00,-10.00",
+      "visits": 2,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,-10.00<->N:-8.00,-10.00": {
+      "key": "N:-4.00,-10.00<->N:-8.00,-10.00",
+      "a": "N:-8.00,-10.00",
+      "b": "N:-4.00,-10.00",
+      "visits": 1,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,-10.00<->N:0.00,-10.00": {
+      "key": "N:-4.00,-10.00<->N:0.00,-10.00",
+      "a": "N:-4.00,-10.00",
+      "b": "N:0.00,-10.00",
+      "visits": 1,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:0.00,-10.00<->N:4.00,-10.00": {
+      "key": "N:0.00,-10.00<->N:4.00,-10.00",
+      "a": "N:0.00,-10.00",
+      "b": "N:4.00,-10.00",
+      "visits": 1,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:4.00,-10.00<->N:8.00,-10.00": {
+      "key": "N:4.00,-10.00<->N:8.00,-10.00",
+      "a": "N:4.00,-10.00",
+      "b": "N:8.00,-10.00",
+      "visits": 2,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:8.00,-10.00<->N:8.00,-6.00": {
+      "key": "N:8.00,-10.00<->N:8.00,-6.00",
+      "a": "N:8.00,-10.00",
+      "b": "N:8.00,-6.00",
+      "visits": 1,
+      "last_direction": "N",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:8.00,-2.00<->N:8.00,-6.00": {
+      "key": "N:8.00,-2.00<->N:8.00,-6.00",
+      "a": "N:8.00,-6.00",
+      "b": "N:8.00,-2.00",
+      "visits": 2,
+      "last_direction": "N",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:8.00,-2.00<->N:8.00,2.00": {
+      "key": "N:8.00,-2.00<->N:8.00,2.00",
+      "a": "N:8.00,-2.00",
+      "b": "N:8.00,2.00",
+      "visits": 1,
+      "last_direction": "N",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:8.00,2.00<->N:8.00,6.00": {
+      "key": "N:8.00,2.00<->N:8.00,6.00",
+      "a": "N:8.00,2.00",
+      "b": "N:8.00,6.00",
+      "visits": 2,
+      "last_direction": "N",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:12.00,6.00<->N:8.00,6.00": {
+      "key": "N:12.00,6.00<->N:8.00,6.00",
+      "a": "N:8.00,6.00",
+      "b": "N:12.00,6.00",
+      "visits": 1,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:12.00,6.00<->N:16.00,6.00": {
+      "key": "N:12.00,6.00<->N:16.00,6.00",
+      "a": "N:12.00,6.00",
+      "b": "N:16.00,6.00",
+      "visits": 2,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:16.00,2.00<->N:16.00,6.00": {
+      "key": "N:16.00,2.00<->N:16.00,6.00",
+      "a": "N:16.00,6.00",
+      "b": "N:16.00,2.00",
+      "visits": 1,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:16.00,-2.00<->N:16.00,2.00": {
+      "key": "N:16.00,-2.00<->N:16.00,2.00",
+      "a": "N:16.00,2.00",
+      "b": "N:16.00,-2.00",
+      "visits": 1,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:12.00,-2.00<->N:16.00,-2.00": {
+      "key": "N:12.00,-2.00<->N:16.00,-2.00",
+      "a": "N:16.00,-2.00",
+      "b": "N:12.00,-2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:12.00,-2.00<->N:8.00,-2.00": {
+      "key": "N:12.00,-2.00<->N:8.00,-2.00",
+      "a": "N:12.00,-2.00",
+      "b": "N:8.00,-2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:4.00,-2.00<->N:8.00,-2.00": {
+      "key": "N:4.00,-2.00<->N:8.00,-2.00",
+      "a": "N:8.00,-2.00",
+      "b": "N:4.00,-2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:0.00,-2.00<->N:4.00,-2.00": {
+      "key": "N:0.00,-2.00<->N:4.00,-2.00",
+      "a": "N:4.00,-2.00",
+      "b": "N:0.00,-2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:0.00,-2.00<->N:0.00,2.00": {
+      "key": "N:0.00,-2.00<->N:0.00,2.00",
+      "a": "N:0.00,-2.00",
+      "b": "N:0.00,2.00",
+      "visits": 1,
+      "last_direction": "N",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,2.00<->N:0.00,2.00": {
+      "key": "N:-4.00,2.00<->N:0.00,2.00",
+      "a": "N:0.00,2.00",
+      "b": "N:-4.00,2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,2.00<->N:-8.00,2.00": {
+      "key": "N:-4.00,2.00<->N:-8.00,2.00",
+      "a": "N:-4.00,2.00",
+      "b": "N:-8.00,2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,2.00<->N:-8.00,2.00": {
+      "key": "N:-12.00,2.00<->N:-8.00,2.00",
+      "a": "N:-8.00,2.00",
+      "b": "N:-12.00,2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,2.00<->N:-16.00,2.00": {
+      "key": "N:-12.00,2.00<->N:-16.00,2.00",
+      "a": "N:-12.00,2.00",
+      "b": "N:-16.00,2.00",
+      "visits": 1,
+      "last_direction": "W",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-16.00,-2.00<->N:-16.00,2.00": {
+      "key": "N:-16.00,-2.00<->N:-16.00,2.00",
+      "a": "N:-16.00,2.00",
+      "b": "N:-16.00,-2.00",
+      "visits": 1,
+      "last_direction": "S",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-12.00,-2.00<->N:-8.00,-2.00": {
+      "key": "N:-12.00,-2.00<->N:-8.00,-2.00",
+      "a": "N:-12.00,-2.00",
+      "b": "N:-8.00,-2.00",
+      "visits": 1,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    },
+    "N:-4.00,-2.00<->N:-8.00,-2.00": {
+      "key": "N:-4.00,-2.00<->N:-8.00,-2.00",
+      "a": "N:-8.00,-2.00",
+      "b": "N:-4.00,-2.00",
+      "visits": 1,
+      "last_direction": "E",
+      "failed": false,
+      "failure_count": 0,
+      "failure_reason": ""
+    }
+  },
+  "grid": {
+    "xs": [
+      -16.0,
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0
+    ],
+    "ys": [
+      -10.0,
+      -6.0,
+      -2.0,
+      2.0,
+      6.0,
+      10.0
+    ],
+    "dx": 4.0,
+    "dy": 4.0
+  }
+}

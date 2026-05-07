@@ -1,0 +1,401 @@
+camera:
+  down_camera_name: down_camera
+  front_camera_enabled: true
+  front_camera_name: front_camera
+  image_rotation: none
+  front_image_rotation: none
+  forward_dir_in_image: up
+
+line_detection:
+  black_threshold: 80
+  min_mask_area: 300
+  roi_y_min_ratio: 0.12
+  roi_y_max_ratio: 0.88
+  roi_x_min_ratio: 0.18
+  roi_x_max_ratio: 0.82
+  morph_kernel_size: 5
+
+# Extended node detector.
+# This replaces the old intersection-only detector.
+# It can classify T, cross, and right-angle corner shapes such as ㄱ / ㄴ.
+node_detection:
+  enabled: true
+
+  # Use a wide ROI because side branches of T/cross/corner nodes may be outside
+  # the narrow line-following ROI.
+  roi_y_min_ratio: 0.02
+  roi_y_max_ratio: 0.98
+  roi_x_min_ratio: 0.02
+  roi_x_max_ratio: 0.98
+
+  # Node candidate conditions.
+  min_area: 3500
+  projection_threshold_ratio: 0.45
+  min_axis_peak_ratio: 0.16
+
+  # Arm classification around the estimated node center.
+  # If node detection is too insensitive, lower min_arm_length_ratio slightly.
+  # If straight lines are falsely treated as corners, raise min_axis_peak_ratio
+  # or min_arm_length_ratio.
+  arm_band_ratio: 0.075
+  min_arm_length_ratio: 0.10
+  min_row_col_occupancy: 0.18
+  center_gap_px: 6
+
+  # We only want decision points now, not plain dead ends.
+  dead_end_as_node: false
+
+  # During normal entry-road following, this helps avoid treating a side-only
+  # horizontal line as a decision node.
+  require_longitudinal_arm: true
+
+  # Centering controller. Positive forward_error means move forward; negative
+  # means move backward.
+  kp_forward: 5.0
+  max_forward_speed_mps: 5.0
+  kp_yaw: 1.0
+  max_yaw_rate: 0.5
+  yaw_sign: null
+
+  center_lateral_tolerance: 0.05
+  center_forward_tolerance: 0.05
+  hold_center_frames: 6
+  stop_when_centered: true
+  
+  accept_forward_error_min: -0.10
+  
+control:
+  forward_speed_mps: 10.0
+  kp_yaw: 10.0
+  max_yaw_rate: 0.5
+  yaw_sign: -1.0
+  fixed_z: 1.0
+
+lost_line:
+  stop_when_lost: true
+  search_when_lost: false
+
+recovery:
+  backtrack_on_line_lost: true
+  backtrack_speed_mps: 5.0
+  backtrack_max_yaw_rate: 1.2
+  backtrack_position_tolerance_m: 0.05
+  backtrack_yaw_tolerance_rad: 0.05
+
+# After DFS exploration finishes at the root/entry node, return to the real start point.
+# target=entry_start uses world.yaml entry_path.start_xy, e.g. (0,-5).
+# If world.yaml is unavailable, use target=initial_pose.
+return_home:
+  enabled: true
+  target: entry_start
+
+  # After reverse ArUco revisit, first route through the visited topology graph
+  # to the grid-side entry node.  Then move to entry_path.start_xy.
+  # Keep fallback false for strict debugging: if the graph route is impossible, stop instead of cheating.
+  use_graph_route_to_entry_node: true
+  direct_fallback_if_graph_route_fails: false
+
+  speed_mps: 5.0
+  max_yaw_rate: 1.0
+  position_tolerance_m: 0.05
+  yaw_tolerance_rad: 0.05
+
+# ArUco marker mission.
+# expected_count=null means this is read from world.yaml marker.count.
+aruco:
+  enabled: true
+  dictionary: DICT_4X4_50
+  expected_count: null
+  min_area_px: 400
+  trigger_revisit_when_all_found: true
+  draw_debug: true
+
+# Step 2/3: front-camera ArUco detection for visualization and cue generation.
+# IMPORTANT: front-camera detections are NOT saved to ArucoMarkerMemory and
+# do NOT change the DFS planner yet.  They are just drawn and converted into
+# prediction cues for debugging.
+front_aruco:
+  enabled: true
+  dictionary: DICT_4X4_50
+  min_area_px: 120
+  draw_debug: true
+
+# Step 3 corrected: convert front-camera ArUco detections into persistent
+# predicted marker-node records.  Left/right screen locations are NOT pure
+# left/right grid axes; they are interpreted as front-left/front-right diagonal
+# candidate nodes from the current heading.  This is still debug-only; DFS
+# priority is not changed until the next step.
+front_cue:
+  enabled: true
+  stable_frames: 3
+  stale_frames: 15
+  center_deadband_ratio: 0.20
+  prefer_unseen_only: true
+  max_prediction_steps: 3
+  persist_predictions: true
+  keep_confirmed_predictions: true
+  max_persistent_records: 50
+  area_score_scale: 400.0
+  area_weight: 1.0
+  center_weight: 0.7
+  stable_weight: 0.6
+  unseen_bonus: 2.0
+  seen_penalty: -3.0
+  image_width_fallback: 640.0
+
+# Step 3.6: real-time pose-based front-camera ArUco Marker Prediction.
+# IMPORTANT:
+# - front-camera detection preview and prediction update run every frame;
+# - the predicted position is snapped to the nearest predefined Map Node;
+# - front predictions are NOT saved to ArucoMarkerMemory and do NOT change DFS yet.
+front_pose_estimation:
+  enabled: true
+  prediction_only_when_node_centered: false
+  snap_pose_prediction_to_map_node: true
+
+  # OpenCV solvePnP must use the detected ArUco CODE square side length,
+  # not the whole white-margin board. In world.yaml: outer_size_m=0.50,
+  # marker_code_size_px=824, canvas_size_px=1024 => 0.50*824/1024=0.4023 m.
+  marker_size_m: 0.4023
+
+  # Use real calibration here for the physical drone camera.
+  # If fx/fy/cx/cy are 0, the controller estimates a pinhole camera matrix
+  # from fov_x_deg/fov_y_deg for simulation/debugging.
+  camera_matrix:
+    fx: 0.0
+    fy: 0.0
+    cx: 0.0
+    cy: 0.0
+  # Webots camera.fieldOfView = 1.2 rad = 68.75 deg.
+  fov_x_deg: 68.75
+  fov_y_deg: 0.0
+  dist_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+  # Camera pose relative to robot body.
+  # translation_m is [forward, left, up] from robot center to front camera.
+  # The Webots front camera is mounted 0.20 m forward and 0.02 m upward.
+  # rotation_rpy_deg is applied after the default OpenCV-camera -> body mapping.
+  # pitch=+45 deg means the optical axis is tilted from forward toward down.
+  camera_to_body:
+    translation_m: [0.32, 0.0, 0.0]
+    rotation_rpy_deg: [0.0, 30.0, 0.0]
+
+  min_valid_distance_m: 0.05
+  max_valid_distance_m: 8.0
+  confidence_distance_m: 5.0
+  candidate_neighbor_radius: 0
+  fallback_to_heuristic: true
+
+# Step 4: marker-hunt exploration assistance before all ArUco markers are confirmed.
+# Policy:
+# - before ArUcoMemory reaches expected_count, use front-camera predicted marker
+#   node records as A* targets on the predefined grid;
+# - if no safe predicted target exists, fallback to the existing DFS planner;
+# - once confirmed markers reach expected_count, the existing reverse-order
+#   marker_revisit / marker_return phase below starts as before.
+marker_hunt:
+  enabled: true
+  start_with_any_prediction: true
+  global_hunt_when_known_count_reaches_expected: true
+  prioritize_active_predictions: true
+  lock_target_until_reached: true
+  allow_target_replan: true
+  ignore_current_node_as_target: true
+  require_next_dir_active: true
+  fallback_to_dfs: false
+  reject_unconfirmed_on_arrival: true
+  # Step 5: when choosing among predicted marker targets, use the smoothed
+  # A* route cost so a slightly more direct, less-turning route is preferred.
+  prefer_straight_targets: true
+  min_prediction_confidence: 0.15
+  min_prediction_score: 0.0
+
+# Rotate in place at each centered node before route selection.
+# Purpose: give the front camera a chance to detect ArUco markers from all four
+# cardinal headings before marker_hunt / DFS selects the next move.
+node_scan:
+  enabled: true
+  directions: [N, E, S, W]
+  hold_frames_per_direction: 6
+  once_per_node: true
+  only_before_all_markers_found: true
+  skip_when_revisit_started: true
+  scan_at_entry_node: true
+
+  # Smart scan policy:
+  # - do not force a 360-degree spin at every node;
+  # - at ㄱ/ㄴ/T nodes, scan only the line arms that actually exist;
+  # - do not look back toward nodes/edges that were already visited;
+  # - skip outside-grid, failed, and entry-road directions.
+  scan_only_active_node_dirs: true
+  skip_known_neighbor_nodes: true
+  skip_visited_edges: true
+  skip_failed_edges: true
+  skip_outside_grid_dirs: true
+  skip_entry_node_neighbor: true
+  scan_current_heading_first: true
+
+  # Observation-aware negative map:
+  # If a scan direction has been held and no unconfirmed front-camera ArUco
+  # prediction points into that corridor, mark the first few grid nodes there
+  # as checked-negative.  Later nodes skip looking back at those negative nodes.
+  mark_negative_from_scan: true
+  skip_observed_negative_nodes: true
+  negative_visibility_steps: 1
+  # Around the scan ray, also mark side-adjacent grid nodes as checked-negative.
+  # 0 = center ray only, 1 = include one left/right grid node for each forward step.
+  # This diagonal/side component is applied only after the drone rotates away
+  # from the node-entry heading, e.g. after a 90-deg left/right scan.
+  negative_visibility_side_width_steps: 1
+  negative_side_width_only_when_rotated: true
+  negative_side_width_turn_mode: orthogonal_only  # orthogonal_only | any_rotation
+  clear_negative_when_predicted: true
+  # If an escape route reaches a node already marked as no-ArUco, do not rescan it.
+  skip_current_negative_node: true
+
+# Phase 1 pass-through policy.
+# If the next detected node is already marked X/no-ArUco in the Predicted
+# ArUco Marker Node Map and the current A* route goes straight through it,
+# do not stop/center/scan there.  Still stop for turn nodes, route targets,
+# positive predictions, and confirmed marker nodes.
+node_pass_through:
+  enabled: true
+  only_before_all_markers_found: true
+  skip_negative_nodes_only: true
+  target_nodes_must_stop: true
+  positive_nodes_must_stop: true
+  confirmed_marker_nodes_must_stop: true
+  require_grid_path: true
+  require_straight_route: true
+  require_front_arm: true
+  require_same_heading: true
+  record_pass_through_nodes: true
+
+# Phase 1 fallback search after marker_hunt fails.
+# This replaces DFS: target the nearest unvisited grid node that is not marked
+# as no-ArUco. If every nearby direction is already X/visited, use the full
+# Predicted/Negative Marker Node Map to escape toward the nearest unvisited
+# non-negative node.
+phase1_search:
+  enabled: true
+  avoid_negative_goals: true
+  avoid_visited_goals: true
+  avoid_negative_pass_through: true
+  avoid_visited_pass_through: true
+  allow_escape_pass_through: true
+  require_next_dir_active: true
+  prefer_unobserved_targets: true
+  include_entry_node_as_target: false
+
+  # Information-gain target scoring. Lower score is better:
+  # distance + turns + pass-through penalties - unknown/positive bonuses.
+  use_information_gain_scoring: true
+  distance_cost_weight: 1.0
+  turn_count_penalty: 0.15
+  unknown_neighbor_bonus: 0.80
+  positive_prediction_bonus: 4.0
+  observed_target_penalty: 0.30
+  negative_pass_through_penalty: 2.0
+  visited_pass_through_penalty: 0.60
+  info_gain_neighbor_radius: 1
+  info_gain_include_target: true
+
+# After all markers are found, visit remembered marker nodes in reverse detection order.
+marker_revisit:
+  enabled: true
+  # After all ArUco markers are found, revisit only ArUco marker nodes.
+  # If multiple marker IDs are bound to the same node, visit that node once.
+  unique_nodes_only: true
+  skip_duplicate_target_nodes: false
+
+# Phase 2 planner. This is intentionally separated from the DFS exploration planner.
+# Once all ArUco markers are found, do NOT follow the previous DFS route and do
+# NOT use only visited topology edges.  Instead, compute the shortest route on
+# the known rectangular grid from world.yaml.
+marker_return:
+  enabled: true
+  planner: predefined_grid_shortest_path
+  use_predefined_grid: true
+  use_visited_topology_edges: false
+  ordinary_nodes_reusable: true
+  forbid_all_non_target_marker_nodes: true
+  route_to_entry_after_markers: true
+  direction_priority: [E, N, W, S]
+  # Step 5: reduce zigzag.  Distance is still important, but every turn has
+  # an extra cost, so A* prefers E,E,E,N,N over E,N,E,N,E.
+  prefer_straight_paths: true
+  turn_penalty_cost: 0.80
+
+debug:
+  enabled: true
+  window_scale: 1.0
+  show_mask: true
+  save_frames: false
+  save_dir: project/debug_frames
+  pseudo_odometry_map:
+    enabled: true
+    panel_size_px: 720
+    padding_px: 36
+    path_sample_distance_m: 0.08
+    sample_node_radius_px: 2
+    show_node_labels: true
+    max_node_labels: 30
+    save_panel: false
+    save_panel_name: pseudo_odometry_map_latest.png
+  marker_node_map:
+    enabled: true
+    draw_reverse_edges: true
+    show_labels: true
+    save_panel: false
+    save_panel_name: aruco_marker_node_map_latest.png
+  predicted_marker_node_map:
+    enabled: true
+    draw_candidate_rays: true
+    show_labels: true
+    save_panel: false
+    save_panel_name: predicted_aruco_marker_node_map_latest.png
+
+planner:
+  enabled: true
+  mode: true_dfs_stack
+  use_true_dfs_stack: true
+  decision_priority: [front, left, right, back]
+  allow_backtracking: true
+  allow_known_edge_reuse: false
+  mark_attempted_edges: true
+  node_rearm_distance_m: 0.65
+  turn_kp_yaw: 2.2
+  turn_max_yaw_rate: 0.85
+  turn_yaw_tolerance_rad: 0.04
+  leave_speed_mps: 0.18
+  leave_distance_m: 0.45
+
+  # v2 stabilization:
+  # - after every planner decision, the robot is forced to align to global yaw
+  # - while leaving a node, movement is along the global grid axis, not body yaw
+  # - x/y is optionally snapped to the canonical map-node center before leaving
+  leave_snap_to_node_center: true
+
+  # v4 exploration policy:
+  # Outside/entry-road edges are skipped during normal exploration.
+  # Boundary nodes prefer inward branches before continuing around the perimeter.
+  avoid_outside_edges: true
+  allow_outside_edges: false
+  prefer_inward_from_boundary: true
+
+  # v6 anti-revisit policy:
+  # Do not select an already discovered node as a new exploration target.
+  # DFS parent backtracking is still allowed.
+  avoid_revisited_nodes: true
+
+  # Do not re-enter the grid-side entry/start node as a normal branch during exploration.
+  # Return-home can be added later as a separate mode.
+  avoid_entry_node_reentry: true
+
+map:
+  enabled: true
+  world_config_path: project/config/world.yaml
+  save_path: project/debug_frames/topology_map.json
+  node_merge_distance_m: 0.35
+  grid_snap_tolerance_m: 0.35
+  coord_round_decimals: 2
